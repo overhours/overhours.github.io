@@ -110,16 +110,29 @@ figcaption b { color:var(--text); }
 .two li { padding:17px 0; border-top:1px solid var(--line); color:var(--muted); }
 .two li b { display:block; color:var(--text); }
 
-/* mori in the eclipse, the others as moons beside it */
-#creators { position:relative; overflow-x:clip; }
-.makers { list-style:none; padding:0; display:grid; grid-template-columns:minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); align-items:center; gap:clamp(16px, 3vw, 44px); }
-.makers li { position:relative; display:grid; justify-items:center; gap:20px; }
-.makers b { font:700 clamp(17px, 1.7vw, 23px)/1.1 var(--title); text-transform:uppercase; }
-.makers img { width:min(100%, 170px); mix-blend-mode:screen; }
-.makers .lead-maker { place-items:center; aspect-ratio:1; }
-.lead-maker > * { grid-area:1/1; }
-.lead-maker img { width:150%; max-width:none; }
-.lead-maker b { font-size:clamp(32px, 3.2vw, 44px); }
+/* The creators: mori is the eclipse, the others are moons on their way around it, lit from the middle.
+   Lengths are in --u, so the whole scene grows and shrinks as one. --a is where on its orbit a moon is. */
+@property --a { syntax:"<angle>"; inherits:true; initial-value:0deg; }
+#creators h2 { position:relative; z-index:2; }
+.sky { --u:calc(min(100vw, 1440px) / 1440); --tilt:-11deg; --sun:1180; position:relative; height:calc(760 * var(--u)); margin-top:calc(-70 * var(--u)); }
+.sky > * { position:absolute; left:50%; top:50%; }
+.sun { width:calc(var(--sun) * var(--u)); max-width:none; translate:-50% -50%; mix-blend-mode:screen; pointer-events:none; }
+.first { translate:-50% -50%; display:grid; place-items:center; width:calc(var(--sun) * .306 * var(--u)); aspect-ratio:1; border-radius:50%; background:radial-gradient(var(--night) 66%, transparent 71%); font:700 calc(84 * var(--u))/1 var(--title); text-transform:uppercase; text-shadow:0 0 calc(40 * var(--u)) #adbaff80; }
+.orbits, .moons { width:0; height:0; margin:0; padding:0; rotate:var(--tilt); list-style:none; }
+.orbits i, .m1, .m2, .m3 { position:absolute; }
+.o1, .m2 { --rx:350; --ry:190; }
+.o2, .m1 { --rx:470; --ry:232; }
+.o3, .m3 { --rx:562; --ry:276; }
+.orbits i { left:calc(var(--rx) * -1 * var(--u)); top:calc(var(--ry) * -1 * var(--u)); width:calc(var(--rx) * 2 * var(--u)); height:calc(var(--ry) * 2 * var(--u)); border:1px solid #cdd6ff; border-radius:50%; }
+.back i { opacity:.17; clip-path:inset(0 0 50% 0); }
+.front i { opacity:.5; clip-path:inset(50% 0 0 0); mask:linear-gradient(90deg, #0003, #000 30% 70%, #0003); }
+.moons li { --size:132; left:calc(cos(var(--a)) * var(--rx) * var(--u)); top:calc(sin(var(--a)) * var(--ry) * var(--u)); translate:-50% calc(var(--size) / -2 * var(--u)); rotate:calc(var(--tilt) * -1); transform-origin:50% calc(var(--size) / 2 * var(--u)); display:grid; justify-items:center; gap:calc(16 * var(--u)); animation:drift 16s ease-in-out infinite alternate; }
+.moons img { width:calc(var(--size) * var(--u)); border-radius:50%; background:var(--night); box-shadow:0 0 calc(46 * var(--u)) #adbaff2e; }
+.moons b { font:700 calc(27 * var(--u))/1 var(--title); text-transform:uppercase; }
+.m1 { --from:166deg; --to:176deg; --a:171deg; }
+.m2 { --size:158 !important; --from:68deg; --to:82deg; --a:75deg; animation-duration:19s !important; }
+.m3 { --from:4deg; --to:-6deg; --a:-1deg; animation-duration:22s !important; }
+@keyframes drift { from { --a:var(--from); } to { --a:var(--to); } }
 
 .download { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:clamp(30px, 6vw, 96px); align-items:center; padding-bottom:clamp(80px, 11vw, 140px); }
 .full { width:100%; max-width:520px; mix-blend-mode:screen; justify-self:center; }
@@ -140,8 +153,6 @@ footer a { margin-right:26px; color:var(--text); font-size:16px; }
   .spot, .story, .pair, .two, .download { grid-template-columns:minmax(0,1fr); }
   .story .window { order:-1; position:sticky; top:72px; z-index:2; }
   .facts { grid-template-columns:1fr 1fr; }
-  .makers { grid-template-columns:repeat(3, minmax(0, 1fr)); }
-  .makers .lead-maker { grid-column:1/-1; justify-self:center; width:min(100%, 460px); }
   .menu { min-height:0; }
   .full { width:min(62vw, 300px); justify-self:start; }
   .corona { right:-520px; top:-420px; opacity:.55; }
@@ -150,6 +161,13 @@ footer a { margin-right:26px; color:var(--text); font-size:16px; }
   .bar nav { display:none; }
   .bar .btn { margin-left:auto; }
   .facts { grid-template-columns:1fr; }
+  .sky { --u:calc(100vw / 390); --tilt:0deg; --sun:600; height:calc(590 * var(--u)); margin-top:0; }
+  .sky > * { top:36%; }
+  .first { font-size:calc(43 * var(--u)); }
+  .o1 { --rx:134; --ry:134; } .o2, .m1, .m3 { --rx:176; --ry:176; } .o3, .m2 { --rx:226; --ry:226; }
+  .moons li { --size:84; } .m2 { --size:98 !important; }
+  .moons b { font-size:calc(16 * var(--u)); } .moons li { gap:calc(10 * var(--u)); }
+  .m1 { --from:136deg; --to:142deg; --a:139deg; } .m2 { --from:87deg; --to:93deg; --a:90deg; } .m3 { --from:44deg; --to:38deg; --a:41deg; }
   .corona { width:700px; right:-430px; top:-300px; opacity:.5; }
 }
 @media (prefers-reduced-motion:reduce) {
