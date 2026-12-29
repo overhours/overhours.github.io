@@ -110,6 +110,17 @@ figcaption b { color:var(--text); }
 .two li { padding:17px 0; border-top:1px solid var(--line); color:var(--muted); }
 .two li b { display:block; color:var(--text); }
 
+/* mori in the eclipse, the others as moons beside it */
+#creators { position:relative; overflow-x:clip; }
+.makers { list-style:none; padding:0; display:grid; grid-template-columns:minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); align-items:center; gap:clamp(16px, 3vw, 44px); }
+.makers li { position:relative; display:grid; justify-items:center; gap:20px; }
+.makers b { font:700 clamp(17px, 1.7vw, 23px)/1.1 var(--title); text-transform:uppercase; }
+.makers img { width:min(100%, 170px); mix-blend-mode:screen; }
+.makers .lead-maker { place-items:center; aspect-ratio:1; }
+.lead-maker > * { grid-area:1/1; }
+.lead-maker img { width:150%; max-width:none; }
+.lead-maker b { font-size:clamp(32px, 3.2vw, 44px); }
+
 .download { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:clamp(30px, 6vw, 96px); align-items:center; padding-bottom:clamp(80px, 11vw, 140px); }
 .full { width:100%; max-width:520px; mix-blend-mode:screen; justify-self:center; }
 .download .btn { margin:26px 0 14px; }
@@ -129,6 +140,8 @@ footer a { margin-right:26px; color:var(--text); font-size:16px; }
   .spot, .story, .pair, .two, .download { grid-template-columns:minmax(0,1fr); }
   .story .window { order:-1; position:sticky; top:72px; z-index:2; }
   .facts { grid-template-columns:1fr 1fr; }
+  .makers { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .makers .lead-maker { grid-column:1/-1; justify-self:center; width:min(100%, 460px); }
   .menu { min-height:0; }
   .full { width:min(62vw, 300px); justify-self:start; }
   .corona { right:-520px; top:-420px; opacity:.55; }
