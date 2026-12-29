@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mynox: the browser for finding things out</title>
+<meta name="description" content="A Windows browser for OSINT investigators. Look up an email, name or IP with a right-click, keep what you find in a case, and hand over a report.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#05060a">
+<link rel="canonical" href="https://overhours.github.io/mynox/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mynox: the browser for finding things out">
+<meta property="og:description" content="A Windows browser for OSINT investigators.">
+<meta property="og:url" content="https://overhours.github.io/mynox/">
+<meta property="og:image" content="https://overhours.github.io/mynox/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mynox-display-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Mynox, to the top">
+    <img id="phase" src="img/phase-02.webp" width="30" height="30" alt="">
+    <svg viewBox="0 0 516 72" aria-hidden="true"><path d="M0 72V0h20l31 36L82 0h20v72H81V30L51 64 21 30v42ZM108 0h27l23 27 23-27h27l-39 44v28h-22V44ZM215 72V0h21l52 44V0h21v72h-20l-53-44v44Z"/><path fill-rule="evenodd" d="M334 0h65l14 14v44l-14 14h-65l-14-14V14ZM346 18l-5 5v26l5 5h41l5-5V23l-5-5Z"/><path d="M417 0h28l21 23 22-23h27l-35 35 36 37h-28l-22-24-22 24h-28l36-37Z"/></svg>
+  </a>
+  <nav aria-label="Page">
+    <a href="#lookup">Lookup</a><a href="#case">Cases</a><a href="#browser">Browser</a><a href="#privacy">Privacy</a>
+  </nav>
+  <a class="btn small" href="#download">Download</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <img class="corona" src="img/corona.webp" width="1200" height="1200" alt="">
+  <div class="hero-text">
+    <h1>The browser for finding things out</h1>
+    <p class="lead">Mynox is a Windows browser for OSINT investigators. Look things up with a right-click, keep what you find in a case, and hand over a report that shows where it all came from.</p>
+    <div class="go">
+      <a class="btn" data-download href="https://github.com/overhours/mynox-releases/releases/download/v0.20.1/Mynox-Setup-0.20.1.exe">Download for Windows</a>
+      <a class="quiet" href="https://github.com/overhours/mynox-releases/releases">What is new</a>
+    </div>
+    <p class="fine">Free. Version <span data-version>0.20.1</span>, <span data-size>134 MB</span>, for 64-bit Windows 10 and 11.</p>
+  </div>
+  <figure class="window hero-shot"><img src="img/case.webp" width="1920" height="1200" alt="A case in Mynox called Lighthouse Parts, with notes, an autopilot and twelve saved finds" fetchpriority="high"></figure>
+</section>
+
+<section class="block" id="lookup">
+  <div class="head">
+    <h2>It knows what it is looking at</h2>
+    <p>Emails, phone numbers, usernames, IPs, domains, wallets, file hashes and more. Mynox spots them on any page and offers what fits. Try it: pick an underlined word.</p>
+  </div>
+  <div class="spot">
+    <article class="note" aria-label="A made-up message">
+      <p class="note-top">Message from a buyer</p>
+      <p>I ordered a brass lamp from <button type="button" data-find="domain">lighthouse-parts.example</button> and it never came. They only answer from <button type="button" data-find="email">orders@lighthouse-parts.example</button>, and nobody picks up at <button type="button" data-find="phone">+1 202 555 0143</button>.</p>
+      <p>The advert was posted by <button type="button" data-find="username">@keeper_north</button>. A friend says the site runs on <button type="button" data-find="ip">203.0.113.24</button>.</p>
+    </article>
+    <div class="menu" aria-live="polite">
+      <p class="menu-kind" id="find-kind">Email</p>
+      <p class="menu-value" id="find-value">orders@lighthouse-parts.example</p>
+      <ul id="find-list">
+        <li>Dozens of sites: is it signed up there?</li>
+        <li>Known data leaks it was part of</li>
+        <li>Public profiles and code that name it</li>
+        <li>Your own tools, all in one go</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="case">
+  <div class="head">
+    <h2>One case, start to finish</h2>
+    <p>A web shop takes money and sends nothing. Follow it through Mynox. The shop and everyone in these pictures are made up.</p>
+  </div>
+  <div class="story">
+    <div class="steps" role="tablist" aria-label="Steps of a case" aria-orientation="vertical">
+      <button role="tab" id="t-look" aria-controls="shot" aria-selected="true" data-img="panel" data-alt="The lookup panel open beside a web shop"><b>Look it up</b><span>Answers open beside the page, so you keep your place. Click anything in an answer to follow it.</span></button>
+      <button role="tab" id="t-keep" aria-controls="shot" aria-selected="false" tabindex="-1" data-img="mark" data-alt="A saved picture of the shop with a frame and an arrow drawn on it"><b>Keep the proof</b><span>Save a picture or the whole page, with address, time and SHA-256. Mark up a copy. The original stays as it was.</span></button>
+      <button role="tab" id="t-board" aria-controls="shot" aria-selected="false" tabindex="-1" data-img="board" data-alt="A board with cards for accounts, an email, a domain and lines between them"><b>See how it hangs together</b><span>The board draws lines between finds that belong to each other. Add your own.</span></button>
+      <button role="tab" id="t-same" aria-controls="shot" aria-selected="false" tabindex="-1" data-img="same" data-alt="Two accounts compared, with reasons for and against them being one person"><b>Same person?</b><span>Two accounts side by side, with the reasons for and against. You decide.</span></button>
+      <button role="tab" id="t-time" aria-controls="shot" aria-selected="false" tabindex="-1" data-img="time" data-alt="A timeline from 2019 to 2026"><b>Put it in order</b><span>Sign-ups, leaks, registrations and evidence on one timeline.</span></button>
+      <button role="tab" id="t-map" aria-controls="shot" aria-selected="false" tabindex="-1" data-img="map" data-alt="A dark map of Europe with pins in Portugal, the Netherlands, Germany and Iceland"><b>Put it on the map</b><span>Every place, photo location and IP address of the case.</span></button>
+    </div>
+    <figure class="window" id="shot" role="tabpanel" aria-labelledby="t-look" tabindex="0"><img id="shot-img" src="img/panel.webp" width="1920" height="1200" alt="The lookup panel open beside a web shop" loading="lazy"></figure>
+  </div>
+  <p class="after">Then export it as a PDF report, a table, or a file a colleague can open in Mynox. Finds you marked as wrong stay out.</p>
+</section>
+
+<section class="block" id="browser">
+  <div class="head">
+    <h2>And a proper browser</h2>
+    <p>It runs on Chromium, the engine of Chrome and Edge, so sites work the way you expect.</p>
+  </div>
+  <div class="pair">
+    <figure><div class="window"><img src="img/side.webp" width="1920" height="1200" alt="A news article and a web shop side by side in one window" loading="lazy"></div><figcaption><b>Two pages in one window.</b> Read the article and check the shop at the same time.</figcaption></figure>
+    <figure><div class="window"><img src="img/reader.webp" width="1920" height="1200" alt="The same article in the reader, only text on a dark page" loading="lazy"></div><figcaption><b>Reader.</b> Only the text, in the size and colour you like.</figcaption></figure>
+  </div>
+  <dl class="facts">
+    <div><dt>Ads and trackers</dt><dd>Blocked from the first start.</dd></div>
+    <div><dt>Extensions</dt><dd>Many from the Chrome Web Store work. Some do not yet.</dd></div>
+    <div><dt>Profiles</dt><dd>Separate browsers for work and home, with a password if you want.</dd></div>
+    <div><dt>Passwords</dt><dd>Saved, filled in and checked for leaks. Bring yours from a file.</dd></div>
+    <div><dt>Sync</dt><dd>A username and a password, no email. Encrypted before it leaves your PC.</dd></div>
+    <div><dt>Updates</dt><dd>Mynox updates itself, and only accepts signed updates.</dd></div>
+  </dl>
+</section>
+
+<section class="block looks" id="looks">
+  <div class="head">
+    <h2>Pick your night</h2>
+    <p>Or your day. Colours, wallpaper, layout and shortcuts are all yours to change.</p>
+  </div>
+  <div class="swatches" role="group" aria-label="Looks">
+    <button type="button" aria-pressed="true" data-look="eclipse"><i class="s-eclipse"></i>Starfield</button>
+    <button type="button" aria-pressed="false" data-look="aurora"><i class="s-aurora"></i>Aurora</button>
+    <button type="button" aria-pressed="false" data-look="sakura"><i class="s-sakura"></i>Sakura</button>
+    <button type="button" aria-pressed="false" data-look="ember"><i class="s-ember"></i>Ember</button>
+    <button type="button" aria-pressed="false" data-look="cloud"><i class="s-cloud"></i>Cloud</button>
+  </div>
+  <figure class="window"><img id="look-img" src="img/look-eclipse.webp" width="1600" height="1000" alt="A new tab in the Starfield look" loading="lazy"></figure>
+</section>
+
+<section class="block" id="privacy">
+  <div class="head">
+    <h2>What it does, and where it stops</h2>
+    <p>A tool like this should be clear about both.</p>
+  </div>
+  <div class="two">
+    <div>
+      <h3>It does</h3>
+      <ul>
+        <li><b>Hide your IP address with one click.</b> The built-in VPN runs over the free Tor network. You choose the country.</li>
+        <li><b>Keep your cases on your PC.</b> They only sync if you make an account, and then encrypted.</li>
+        <li><b>Ask before it shares.</b> Camera, screen and location are asked for, and nothing is looked up until you say so.</li>
+        <li><b>Say when it is guessing.</b> A match by name is marked as a match by name.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It does not</h3>
+      <ul>
+        <li><b>Show stolen passwords.</b> The free sources only give them blurred, and Mynox leaves them that way.</li>
+        <li><b>Break in anywhere.</b> It only asks what a site already tells everyone. No password resets, no way around human checks.</li>
+        <li><b>Find everything.</b> Free sources miss things and go out of date. Check a find before you rely on it.</li>
+        <li><b>Match the speed of a paid VPN.</b> Tor is slower, and some sites block it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block download" id="download">
+  <img class="full" src="img/moon.webp" width="680" height="680" alt="" loading="lazy">
+  <div>
+    <h2>Get Mynox</h2>
+    <a class="btn" data-download href="https://github.com/overhours/mynox-releases/releases/download/v0.20.1/Mynox-Setup-0.20.1.exe">Download for Windows</a>
+    <p class="fine">Version <span data-version>0.20.1</span>, <span data-size>134 MB</span>, for 64-bit Windows 10 and 11.</p>
+    <h3>Windows will warn you</h3>
+    <p>Mynox is not code-signed yet, so Windows may say “Windows protected your PC”. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+    <details>
+      <summary>Check the file first</summary>
+      <p>Open PowerShell in your Downloads folder and run this:</p>
+      <pre><code>Get-FileHash .\Mynox-Setup-<span data-version>0.20.1</span>.exe</code></pre>
+      <p>It should show this SHA-256:</p>
+      <pre><code data-hash>aee892d5b0d4eaea0d6820fd0b80b679402a0a44e5530d4a82e5a7b6406fb0d8</code></pre>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/overhours/mynox-releases">Mynox on GitHub</a><a href="https://github.com/overhours/mynox-releases/releases">All versions</a><a href="https://github.com/overhours/mynox-releases/issues">Report a problem</a></p>
+  <p>Use Mynox within the law, and be fair to the people you look up.</p>
+  <p>Map data © OpenStreetMap contributors. The username check uses the WhatsMyName list (CC BY-SA 4.0). This page has no cookies and counts nobody. It asks GitHub for the newest version number.</p>
+</footer>
+</body>
+</html>
